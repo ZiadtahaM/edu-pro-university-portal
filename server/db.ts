@@ -1,6 +1,6 @@
 import { and, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertPilotReadinessRecord, InsertUser, pilotReadinessRecords, users } from "../drizzle/schema";
+import { InsertPilotReadinessRecord, InsertUser, PilotReadinessRecord, User, pilotReadinessRecords, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
