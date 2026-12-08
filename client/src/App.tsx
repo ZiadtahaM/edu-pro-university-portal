@@ -5,7 +5,7 @@ import DashboardLayout from "@/components/DashboardLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/NotFound";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import { Route, Switch, Redirect } from "wouter";
+import { Route, Switch, Redirect, Router as WouterRouter } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 
 const Home = lazy(() => import("@/pages/Home"));
@@ -45,5 +45,5 @@ function Router() {
 }
 
 export default function App() {
-  return <ErrorBoundary><ThemeProvider defaultTheme="light"><TooltipProvider><Toaster /><Router /></TooltipProvider></ThemeProvider></ErrorBoundary>;
+  return <ErrorBoundary><ThemeProvider defaultTheme="light"><TooltipProvider><Toaster /><WouterRouter base={import.meta.env.BASE_URL}><Router /></WouterRouter></TooltipProvider></ThemeProvider></ErrorBoundary>;
 }
